@@ -1,0 +1,72 @@
+<div class="cards">
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Abrangência selecionada</mat-card-title>
+      <mat-card-subtitle>campo <code>abrangenciaId</code> de <code>/gateway/me</code></mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <ng-container *ngIf="loadingUser; else abrLoaded">
+        <mat-spinner diameter="24"></mat-spinner>
+      </ng-container>
+      <ng-template #abrLoaded>
+        <table *ngIf="user?.abrangenciaId; else nenhuma">
+          <tr><th>label</th><td>{{ user?.abrangenciaId }}</td></tr>
+        </table>
+        <ng-template #nenhuma>
+          <span class="badge badge-err">Nenhuma abrangência selecionada</span>
+        </ng-template>
+      </ng-template>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-stroked-button color="primary" (click)="alterarAbrangencia()">Alterar</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Dados do usuário</mat-card-title>
+      <mat-card-subtitle><code>/gateway/me</code></mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <ng-container *ngIf="loadingUser; else userLoaded">
+        <mat-spinner diameter="24"></mat-spinner>
+      </ng-container>
+      <ng-template #userLoaded>
+        <table *ngIf="user">
+          <tr><th>cpf</th><td>{{ user.cpf }}</td></tr>
+          <tr><th>nome</th><td>{{ user.nome }}</td></tr>
+          <tr><th>email</th><td>{{ user.email }}</td></tr>
+          <tr>
+            <th>roles</th>
+            <td>
+              <ng-container *ngIf="user.roles?.length; else semRoles">
+                <pre>{{ user.roles | json }}</pre>
+              </ng-container>
+              <ng-template #semRoles>—</ng-template>
+            </td>
+          </tr>
+        </table>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Dados da sessão</mat-card-title>
+      <mat-card-subtitle><code>/gateway/session</code></mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <ng-container *ngIf="loadingSession; else sessLoaded">
+        <mat-spinner diameter="24"></mat-spinner>
+      </ng-container>
+      <ng-template #sessLoaded>
+        <table *ngIf="session">
+          <tr><th>sessionId</th><td>{{ session.sessionId }}</td></tr>
+          <tr><th>isNew</th><td>{{ session.isNew }}</td></tr>
+        </table>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+</div>

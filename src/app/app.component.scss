@@ -1,0 +1,23 @@
+.title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 1.5rem;
+
+  a.active {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user {
+  margin-right: 1rem;
+  font-size: 0.875rem;
+}

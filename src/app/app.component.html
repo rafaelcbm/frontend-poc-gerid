@@ -1,0 +1,12 @@
+<mat-toolbar color="primary" *ngIf="user$ | async as user">
+  <span class="title">PAB Gateway — Demo</span>
+  <nav class="nav">
+    <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
+    <a mat-button routerLink="/protocolo" routerLinkActive="active">Protocolos</a>
+  </nav>
+  <span class="spacer"></span>
+  <span class="user">{{ user.nome || user.cpf }}</span>
+  <button mat-stroked-button color="accent" (click)="sair()">Sair</button>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

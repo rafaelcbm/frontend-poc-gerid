@@ -1,0 +1,122 @@
+<div class="page">
+
+  <div class="header">
+    <h1>Sumário de Protocolos</h1>
+    <button mat-stroked-button color="primary" (click)="carregar()" [disabled]="loading">
+      <mat-icon>refresh</mat-icon>
+      <span>Recarregar</span>
+    </button>
+  </div>
+
+  <p class="endpoint">
+    Resposta de <code>GET /apis/protocolo/sumario</code> — proxy do dev server → gateway → backend (porta 8081).
+  </p>
+
+  <div class="loading" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <span>Consultando o backend…</span>
+  </div>
+
+  <mat-card class="error" *ngIf="erro && !loading">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ erro }}</span>
+  </mat-card>
+
+  <ng-container *ngIf="sumario && !loading">
+    <div class="kpis">
+      <mat-card class="kpi">
+        <span class="kpi-label">Total</span>
+        <span class="kpi-value">{{ sumario.totalProtocolos }}</span>
+      </mat-card>
+      <mat-card class="kpi">
+        <span class="kpi-label">Abertos</span>
+        <span class="kpi-value">{{ sumario.abertos }}</span>
+      </mat-card>
+      <mat-card class="kpi">
+        <span class="kpi-label">Em análise</span>
+        <span class="kpi-value">{{ sumario.emAnalise }}</span>
+      </mat-card>
+      <mat-card class="kpi">
+        <span class="kpi-label">Concluídos</span>
+        <span class="kpi-value">{{ sumario.concluidos }}</span>
+      </mat-card>
+    </div>
+
+    <mat-card class="detail">
+      <mat-card-header>
+        <mat-card-title>Último protocolo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <table>
+          <tr><th>número</th><td>{{ sumario.ultimoProtocolo.numero }}</td></tr>
+          <tr><th>tipo</th><td>{{ sumario.ultimoProtocolo.tipo }}</td></tr>
+          <tr><th>data de abertura</th><td>{{ sumario.ultimoProtocolo.dataAbertura }}</td></tr>
+          <tr><th>status</th><td><span class="badge">{{ sumario.ultimoProtocolo.status }}</span></td></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="detail">
+      <mat-card-header>
+        <mat-card-title>Identificação extraída do JWT (no backend)</mat-card-title>
+        <mat-card-subtitle>O backend leu essas claims do token relayado pelo gateway</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <table>
+          <tr><th>cpf do atendente</th><td>{{ sumario.atendidoPor }}</td></tr>
+          <tr>
+            <th>roles</th>
+            <td>
+              <pre>{{ sumario.rolesDoAtendente | json }}</pre>
+            </td>
+          </tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  </ng-container>
+
+  <mat-card class="detail novo-protocolo">
+    <mat-card-header>
+      <mat-card-title>Criar novo protocolo</mat-card-title>
+      <mat-card-subtitle>
+        <code>POST /apis/protocolo/sumario</code> — exige role <strong>CRIAR_PAB_DG</strong> na abrangência.
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="criar()" #form="ngForm" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo</mat-label>
+          <input matInput name="tipo" [(ngModel)]="novo.tipo" required maxlength="60" placeholder="Aposentadoria por idade" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Descrição</mat-label>
+          <input matInput name="descricao" [(ngModel)]="novo.descricao" required maxlength="200" placeholder="Solicitação inicial" />
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="enviando || form.invalid">
+          <mat-icon>save</mat-icon>
+          <span>{{ enviando ? 'Enviando…' : 'Criar protocolo' }}</span>
+        </button>
+      </form>
+
+      <mat-card class="error inline" *ngIf="erroCriacao">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <span>{{ erroCriacao }}</span>
+      </mat-card>
+
+      <mat-card class="success inline" *ngIf="protocoloCriado">
+        <mat-icon color="primary">check_circle</mat-icon>
+        <div>
+          <strong>Protocolo {{ protocoloCriado.numero }} criado.</strong>
+          <table>
+            <tr><th>tipo</th><td>{{ protocoloCriado.tipo }}</td></tr>
+            <tr><th>descrição</th><td>{{ protocoloCriado.descricao }}</td></tr>
+            <tr><th>data abertura</th><td>{{ protocoloCriado.dataAbertura }}</td></tr>
+            <tr><th>status</th><td><span class="badge">{{ protocoloCriado.status }}</span></td></tr>
+            <tr><th>criado por (cpf)</th><td>{{ protocoloCriado.criadoPor }}</td></tr>
+          </table>
+        </div>
+      </mat-card>
+    </mat-card-content>
+  </mat-card>
+
+</div>

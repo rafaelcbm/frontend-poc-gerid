@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>Selecionar Abrangência</h2>
+
+<mat-dialog-content>
+  <p class="hint">Nenhuma abrangência está selecionada. Escolha uma para continuar.</p>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Abrangência</mat-label>
+    <mat-select [(value)]="selecionada" [disabled]="abrangencias.length === 0">
+      <mat-option *ngFor="let label of abrangencias" [value]="label">{{ label }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <p *ngIf="abrangencias.length === 0" class="empty">Nenhuma abrangência disponível.</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="!selecionada || saving"
+    (click)="confirmar()"
+  >
+    {{ saving ? 'Salvando…' : 'Confirmar' }}
+  </button>
+</mat-dialog-actions>
